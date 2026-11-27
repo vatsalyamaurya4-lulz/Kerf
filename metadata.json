@@ -1,6 +1,6 @@
 {
-  "name": "KerfLab — Laser Cutting CAD",
-  "description": "Precision 2D vector design studio for laser cutting with pen draw, line, circle, rectangle, line-to-polygon joining, selectable millimeter measurements, and 1:1 mm SVG export.",
+  "name": "VDesignLab",
+  "description": "Precision 2D laser cutting CAD design studio with pen draw, line, circle, rectangle, line-to-polygon joining, selectable millimeter measurements, and 1:1 mm SVG and DXF export.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

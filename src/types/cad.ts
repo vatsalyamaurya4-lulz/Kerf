@@ -112,6 +112,8 @@ export interface MeasurementItem {
   editable: boolean;
 }
 
+export type ExportFormat = 'svg' | 'dxf';
+
 export interface ExportSvgOptions {
   filename: string;
   scope: 'sheet' | 'selection';
@@ -120,6 +122,20 @@ export interface ExportSvgOptions {
   measurementMode: 'none' | 'selected' | 'all';
   includeSheetBorder: boolean;
   precision: 1 | 2;
+}
+
+export interface VDesignLabDesktopBridge {
+  isDesktop: boolean;
+  platform: string;
+  version: string;
+  saveFile: (content: string, defaultFilename: string, extension: ExportFormat) => Promise<{ canceled: boolean; filePath?: string }>;
+  onMenuExport: (callback: (format?: ExportFormat) => void) => () => void;
+}
+
+declare global {
+  interface Window {
+    vdesignlabDesktop?: VDesignLabDesktopBridge;
+  }
 }
 
 export const LASER_OPERATION_META: Record<

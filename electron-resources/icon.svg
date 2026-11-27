@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="108" fill="#0F172A" />
+  <rect x="36" y="36" width="440" height="440" rx="82" fill="none" stroke="#334155" stroke-width="6" />
+  <!-- Drafting crosshair lines -->
+  <line x1="256" y1="68" x2="256" y2="118" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+  <line x1="256" y1="394" x2="256" y2="444" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+  <line x1="68" y1="256" x2="118" y2="256" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+  <line x1="394" y1="256" x2="444" y2="256" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+  <!-- Geometric V laser-cut emblem -->
+  <path d="M 142 148 L 256 372 L 370 148" fill="none" stroke="#F8FAFC" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Laser cut precision vertex accent -->
+  <circle cx="256" cy="372" r="22" fill="#EF4444" />
+  <circle cx="142" cy="148" r="14" fill="#38BDF8" />
+  <circle cx="370" cy="148" r="14" fill="#38BDF8" />
+</svg>

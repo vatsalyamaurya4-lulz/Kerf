@@ -35,7 +35,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Zone 1: Single-element brand wordmark */}
       <div className="flex items-center shrink-0">
         <span className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
-          KerfLab
+          VDesignLab
         </span>
       </div>
 
@@ -127,7 +127,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           className="h-9 px-4 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-xs font-semibold rounded-md flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
-          Export SVG
+          Export SVG / DXF
         </button>
       </div>
     </header>

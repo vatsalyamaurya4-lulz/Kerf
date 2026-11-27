@@ -864,7 +864,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               className="h-9 px-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              Export SVG ({selectedMeasurementIds.size} selected dims)
+              Export SVG / DXF ({selectedMeasurementIds.size} selected dims)
             </button>
           </div>
         )}

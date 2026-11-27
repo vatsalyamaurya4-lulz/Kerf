@@ -1,14 +1,25 @@
 {
-  "name": "react-example",
+  "name": "vdesignlab",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "VDesignLab — Precision 2D laser cutting CAD studio with millimeter measurements, polygon joining, and 1:1 SVG & DXF export.",
+  "author": "VDesignLab",
+  "license": "Apache-2.0",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:desktop": "vite build --base=./",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "clean": "rm -rf dist release server.js",
+    "lint": "tsc --noEmit",
+    "icon:generate": "node scripts/generate-icon.mjs",
+    "electron:dev": "concurrently -k \"npm run dev\" \"wait-on http://localhost:3000 && electron . --dev\"",
+    "dist": "npm run build:desktop && electron-builder --config electron-builder.yml",
+    "dist:mac": "npm run build:desktop && electron-builder --config electron-builder.yml --mac",
+    "dist:win": "npm run build:desktop && electron-builder --config electron-builder.yml --win",
+    "dist:linux": "npm run build:desktop && electron-builder --config electron-builder.yml --linux"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -27,10 +38,14 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
+    "wait-on": "^8.0.3",
     "@types/express": "^4.17.21"
   }
 }

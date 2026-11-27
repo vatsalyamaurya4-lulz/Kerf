@@ -1,0 +1,65 @@
+appId: com.vdesignlab.desktop
+productName: VDesignLab
+copyright: Copyright © 2026 VDesignLab
+
+directories:
+  buildResources: electron-resources
+  output: release
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - electron-resources/icon.png
+  - package.json
+
+asar: true
+
+mac:
+  category: public.app-category.graphics-design
+  icon: electron-resources/icon.png
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  artifactName: "${productName}-${version}-mac-${arch}.${ext}"
+
+win:
+  icon: electron-resources/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-win-${arch}-${target}.${ext}"
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: VDesignLab
+
+linux:
+  category: Graphics
+  icon: electron-resources/icon.png
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-linux-${arch}.${ext}"
+
+publish:
+  provider: github
+  releaseType: release

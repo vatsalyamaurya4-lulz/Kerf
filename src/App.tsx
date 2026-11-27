@@ -10,6 +10,7 @@ import { InspectorPanel } from './components/InspectorPanel';
 import { ToolRail } from './components/ToolRail';
 import { TopBar } from './components/TopBar';
 import {
+  ExportFormat,
   LaserOperation,
   LineShape,
   MeasurementItem,
@@ -56,8 +57,17 @@ export default function App() {
   const [zoom, setZoom] = useState<number>(0.88);
   const [pan, setPan] = useState<Point>({ x: 48, y: 42 });
   const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
+  const [exportFormat, setExportFormat] = useState<ExportFormat>('svg');
   const [notice, setNotice] = useState<string | null>(null);
   const noticeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!window.vdesignlabDesktop?.onMenuExport) return;
+    return window.vdesignlabDesktop.onMenuExport((fmt) => {
+      if (fmt) setExportFormat(fmt);
+      setIsExportOpen(true);
+    });
+  }, []);
 
   const showNotice = useCallback((msg: string) => {
     setNotice(msg);
@@ -495,6 +505,7 @@ export default function App() {
 
       <ExportSvgModal
         isOpen={isExportOpen}
+        initialFormat={exportFormat}
         shapes={shapes}
         selectedShapeIds={selectedIds}
         selectedMeasurementIds={selectedMeasurementIds}
